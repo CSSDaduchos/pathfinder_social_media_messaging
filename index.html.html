@@ -1,0 +1,156 @@
+
+<style>
+  .sc { font-family: var(--font-sans); padding: 1rem 0; }
+  .seg-tabs { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .seg-tab { padding: 6px 16px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); font-size: 13px; cursor: pointer; background: var(--color-background-primary); color: var(--color-text-secondary); }
+  .seg-tab.active { background: var(--color-background-secondary); color: var(--color-text-primary); border-color: var(--color-border-primary); font-weight: 500; }
+  .plat-tabs { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .plat-tab { padding: 6px 16px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); font-size: 13px; cursor: pointer; background: var(--color-background-primary); color: var(--color-text-secondary); }
+  .plat-tab.active { background: var(--color-background-secondary); color: var(--color-text-primary); border-color: var(--color-border-primary); font-weight: 500; }
+  .label { font-size: 12px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+  .copy-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+  .copy-text { font-size: 15px; color: var(--color-text-primary); line-height: 1.75; white-space: pre-wrap; margin: 0 0 1rem; }
+  .hashtags { font-size: 13px; color: var(--color-text-secondary); line-height: 1.8; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.5rem 0; }
+  .note { font-size: 13px; color: var(--color-text-secondary); font-style: italic; margin-top: 0.5rem; }
+  .qr-note { font-size: 13px; color: var(--color-text-info); background: var(--color-background-info); border-radius: var(--border-radius-md); padding: 8px 12px; margin-top: 1rem; }
+  .wip-badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: var(--border-radius-md); background: var(--color-background-warning); color: var(--color-text-warning); margin-left: 8px; vertical-align: middle; }
+</style>
+
+<div class="sc">
+  <h2 class="sr-only">POET Honors Social Media Campaign — 3A Segmented Copy v3</h2>
+
+  <div class="label">Audience segment <span class="wip-badge">WIP</span></div>
+  <div class="seg-tabs">
+    <div class="seg-tab active" onclick="setSeg('waterkin')">The Waterkin</div>
+    <div class="seg-tab" onclick="setSeg('earthcentered')">The Earth-Centered</div>
+    <div class="seg-tab" onclick="setSeg('pathfinders')">Conscious Pathfinders</div>
+  </div>
+
+  <div class="label">Platform</div>
+  <div class="plat-tabs">
+    <div class="plat-tab active" onclick="setPlat('facebook')">Facebook</div>
+    <div class="plat-tab" onclick="setPlat('instagram')">Instagram</div>
+    <div class="plat-tab" onclick="setPlat('threads')">Threads</div>
+    <div class="plat-tab" onclick="setPlat('substack')">Substack</div>
+    <div class="plat-tab" onclick="setPlat('youtube')">YouTube</div>
+  </div>
+
+  <div id="copy-output"></div>
+</div>
+
+<script>
+const hub = 'https://short.im/pathfinders';
+
+const qrNotes = {
+  facebook: 'Attach Pathfinder Portkey PNG as post image. Caption: "Scan to nominate, champion, or share your story."',
+  instagram: 'Post QR as standalone image or Story frame. Caption: "Scan to nominate, champion, or share your story." Hub link goes in bio.',
+  threads: 'Attach Pathfinder Portkey PNG as inline image alongside post copy.',
+  substack: 'Embed Pathfinder Portkey PNG at bottom of post body. Caption: "Scan to nominate, champion, or share your story."',
+  youtube: 'Display QR as end-screen graphic during call-to-action moment. Caption: "Scan to nominate, champion, or share your story."'
+};
+
+const copy = {
+  waterkin: {
+    facebook: {
+      body: `One of our own may be a Pathfinder of Earth Tides.\n\nThe POET Honors exists to name what many of us already know — that some lives are lived in such deep service to the living Earth that they deserve to be formally recognized.\n\nIf someone in your nest, your circle, or your community has been navigating by Earth Tides for years, the Manifest of Merit is open. Nominate them. Champion them. Add your voice to the Wall of Love.\n\nThis is CAW doing what we have always done — honoring the living Earth by honoring those who serve Her.\n\n${hub}`,
+      hashtags: `#ChurchOfAllWorlds #PathfinderOfEarthTides #POETHonors #MayYouNeverThirst #GaeaGenesis #Waterkin #EcoSpiritual`
+    },
+    instagram: {
+      body: `Some lives are proof that Gaia is reawakening.\n\nThe Pathfinder of Earth Tides honorific is now open for nomination — and we want to recognize someone from our own community first.\n\nWho in your circle has given their life to the living Earth? Nominate them. Champion them. The Wall of Love is waiting for your voice.\n\nLink in bio → ${hub}`,
+      hashtags: `#ChurchOfAllWorlds #PathfinderOfEarthTides #POETHonors #GaeaGenesis #EcoSpiritual #Waterkin #MayYouNeverThirst #NatureSpirituality #PaganCommunity`
+    },
+    threads: {
+      body: `CAW just established the Pathfinder of Earth Tides honorific — and nominations are open.\n\nIf someone in your community has been living in service to the living Earth, they deserve to be named. The Manifest of Merit is how that happens.\n\nWho would you nominate? → ${hub}`,
+      hashtags: `#ChurchOfAllWorlds #POETHonors #EcoSpiritual #GaeaGenesis`
+    },
+    substack: {
+      body: `A note to the Waterkin:\n\nFor fifty years, the Church of All Worlds has recognized that the biosphere of Earth is a single vast living organism. With the formal adoption of the Pathfinder of Earth Tides honorific in April 2026, we have created a way to name those whose lives are proof of that recognition.\n\nThe Manifest of Merit is open to nomination from any member of our community. If you know a Pathfinder — within CAW or beyond it — this is the moment to put their name forward.\n\nAll links, forms, and resources: ${hub}`,
+      hashtags: ``
+    },
+    youtube: {
+      body: `[VIDEO DESCRIPTION]\n\nThe Church of All Worlds has formally established the Pathfinder of Earth Tides (POET) honorific — a recognition open to anyone whose life demonstrates sustained, ethical, Earth-centric pathfinding.\n\nIn this video: what POET Honors is, why it was created, how the Manifest of Merit and Championing process works, and how you can nominate someone you know.\n\nAll links and resources: ${hub}`,
+      hashtags: `#ChurchOfAllWorlds #POETHonors #PathfinderOfEarthTides #GaeaGenesis #EcoSpiritual #Pagan #NatureSpirituality`
+    }
+  },
+  earthcentered: {
+    facebook: {
+      body: `You don't have to be a member of the Church of All Worlds to be recognized as a Pathfinder of Earth Tides.\n\nThe POET Honors is an eco-spiritual honorific open to anyone — in any tradition, any field — whose life demonstrates a deep, sustained commitment to the living Earth.\n\nArt. Science. Activism. Healing. Teaching. Ritual. Community. If the Earth Tides have been your compass, this recognition belongs to you too.\n\nNominations are open → ${hub}`,
+      hashtags: `#PathfinderOfEarthTides #POETHonors #EcoSpiritual #GaiaTheory #NatureSpirituality #EarthBased #Pagan #Animist #Solarpunk #DeepEcology`
+    },
+    instagram: {
+      body: `The living Earth has Pathfinders in every tradition.\n\nThe Pathfinder of Earth Tides honorific is open to anyone — not just CAW members — whose life is rooted in service to the living biosphere.\n\nDoes someone you know deserve to be named? The Manifest of Merit is open.\n\nLink in bio → ${hub}`,
+      hashtags: `#PathfinderOfEarthTides #POETHonors #EcoSpiritual #EarthBased #GaiaTheory #Animist #Solarpunk #DeepEcology #NatureSpirituality #Pagan`
+    },
+    threads: {
+      body: `The Church of All Worlds just opened nominations for the Pathfinder of Earth Tides honorific — and it's open to anyone, not just CAW members.\n\nArt. Science. Activism. Ecology. Healing. If the Earth has been your compass, this is for you.\n\nWho comes to mind? → ${hub}`,
+      hashtags: `#POETHonors #EcoSpiritual #EarthBased #GaiaTheory #Animist`
+    },
+    substack: {
+      body: `To the Earth-centered community:\n\nIn June 1971 — more than a year before James Lovelock's widely cited Gaia hypothesis — Oberon Zell published the first articulation that the biosphere of Earth is a single vast living organism.\n\nFifty years later, the Church of All Worlds has formalized that legacy into the Pathfinder of Earth Tides honorific: a cross-community recognition for those whose lives demonstrate sustained, ethical, Earth-centric pathfinding.\n\nThe nomination process is open to all traditions. All links and resources: ${hub}`,
+      hashtags: ``
+    },
+    youtube: {
+      body: `[VIDEO DESCRIPTION]\n\nThe Pathfinder of Earth Tides (POET) honorific recognizes Earth-centered pathfinding across all traditions — not just within the Church of All Worlds.\n\nThis video covers: the intellectual history behind POET Honors (and why 1971 matters), what the honorific recognizes, and how anyone from any tradition can nominate a candidate.\n\nAll links and resources: ${hub}`,
+      hashtags: `#POETHonors #PathfinderOfEarthTides #EcoSpiritual #GaiaTheory #EarthBased #DeepEcology #Animist #Solarpunk`
+    }
+  },
+  pathfinders: {
+    facebook: {
+      body: `In 1971, Oberon Zell articulated something that ecology would later confirm: the biosphere of Earth is a single vast living organism.\n\nThe Church of All Worlds has built a formal recognition around that insight — the Pathfinder of Earth Tides honorific — for those whose lives and work demonstrate a sustained commitment to the living Earth.\n\nThis isn't a religious award. It's a recognition of vocation. Artists, scientists, activists, educators, healers, and community builders are all eligible.\n\nIf you know someone whose work belongs in that record → ${hub}`,
+      hashtags: `#PathfinderOfEarthTides #POETHonors #GaiaTheory #EcologicalStewardship #EarthFirst #Sustainability #ClimateAction #DeepEcology`
+    },
+    instagram: {
+      body: `Some people don't just talk about the living Earth. They build their entire life around it.\n\nThe Pathfinder of Earth Tides honorific exists to name those people — scientists, activists, artists, educators, healers — whose vocation is the biosphere itself.\n\nNominations are open. No spiritual affiliation required.\n\nLink in bio → ${hub}`,
+      hashtags: `#PathfinderOfEarthTides #POETHonors #GaiaTheory #EcologicalStewardship #ClimateAction #DeepEcology #Sustainability #EarthFirst #Activism`
+    },
+    threads: {
+      body: `The Church of All Worlds just created a formal honorific for people whose life's work is the living Earth — scientists, activists, educators, artists, healers.\n\nNo religious affiliation required. Just a demonstrated life of Earth-centric service.\n\nSomeone you know deserves this → ${hub}`,
+      hashtags: `#POETHonors #GaiaTheory #EcologicalStewardship #DeepEcology #ClimateAction`
+    },
+    substack: {
+      body: `For those who navigate by the living Earth:\n\nThe Pathfinder of Earth Tides honorific was established by the Church of All Worlds in April 2026 — grounded in Oberon Zell's 1971 articulation of the living Earth paradigm, which preceded James Lovelock's Gaia hypothesis by more than a year.\n\nThe recognition is open to individuals in any field — ecology, science, art, activism, education, healing, community — whose work demonstrates sustained commitment to the biosphere as a living system.\n\nNo spiritual affiliation required. All links and resources: ${hub}`,
+      hashtags: ``
+    },
+    youtube: {
+      body: `[VIDEO DESCRIPTION]\n\nThe Pathfinder of Earth Tides honorific recognizes those whose lives demonstrate sustained, ethical commitment to the living Earth — in science, activism, art, education, ecology, and beyond.\n\nThis video: the intellectual history of the living Earth paradigm, what the POET Honors framework recognizes, and why this recognition matters beyond any single tradition or institution.\n\nAll links and resources: ${hub}`,
+      hashtags: `#POETHonors #PathfinderOfEarthTides #GaiaTheory #EcologicalStewardship #DeepEcology #ClimateAction #Activism #Sustainability`
+    }
+  }
+};
+
+let seg = 'waterkin', plat = 'facebook';
+
+function setSeg(s) {
+  seg = s;
+  document.querySelectorAll('.seg-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  render();
+}
+
+function setPlat(p) {
+  plat = p;
+  document.querySelectorAll('.plat-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  render();
+}
+
+function render() {
+  const d = copy[seg][plat];
+  const hasHashtags = d.hashtags.length > 0;
+  document.getElementById('copy-output').innerHTML = `
+    <div class="copy-card">
+      <div class="label">Post copy</div>
+      <p class="copy-text">${d.body.replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')}</p>
+      ${hasHashtags ? `<hr class="divider"><div class="label">Hashtags</div><div class="hashtags">${d.hashtags}</div>` : ''}
+      <hr class="divider">
+      <div class="label">Pathfinder Portkey QR</div>
+      <div class="qr-note">${qrNotes[plat]}</div>
+      ${plat === 'substack' ? '<p class="note">Substack posts are long-form — hashtags not used. Add internal links to CAW pages as inline hyperlinks within the body.</p>' : ''}
+      ${plat === 'youtube' ? '<p class="note">YouTube description. Pair with a video — Rite of Recognition recording, nominee story, or GaeaGenesis explainer.</p>' : ''}
+    </div>
+  `;
+}
+
+render();
+</script>
